@@ -49,9 +49,10 @@
     return section;
   }
 
-  page("index.html").then(function (index) {
+  var home = new URL("../index.html", location.href);   // stage pages live in unit-1/
+  page(home).then(function (index) {
     var urls = [].map.call(index.querySelectorAll(".projects--by-project a.project"), function (a) {
-      return a.getAttribute("href");
+      return new URL(a.getAttribute("href"), home).href;
     });
     return Promise.all(urls.map(function (url) {
       return page(url).then(function (doc) { return block(url, doc); });

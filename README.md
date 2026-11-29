@@ -40,30 +40,40 @@ file for missing URLs at any depth.
 ## Files
 
 ```
-index.html            name, title, and the unit menu; unit 1 expands in place
-project-one.html      unit 1 / week 1 — Drawing Week
-project-two.html      unit 1 / project 2 — Research Week
-project-three-a.html  unit 1 / week 3A — The Infraordinary
-project-four.html     unit 1 / project 4 — Refashioned
-project-four-b.html   unit 1 / week 4B — Cardboard Orchestra
-project-five.html     unit 1 / project 5 — Space Oddity
-project-six.html      unit 1 / project 8 — Printmaking
-project-seven.html    unit 1 / project 6 — 3D Design — Diorama
-project-eight.html    unit 1 / project 7 — Screenprinting
-style.css         tokens at the top, light + dark
-lightbox.js       click a gallery thumbnail to enlarge it
-ref-numbers.py    temporary 000–NNN numbers on every image; rerun after adding images (python3 ref-numbers.py)
-sections.js       project pages: "expand all", and #research / #process / #reflection open that section
-wall-drawings.js  Drawing Week research: LeWitt's Wall Drawings 26, 118 and 797 drawn live, their code shown beside them
-research.html     every project's Research in one page (index → unit 1 → "by stage")
-process.html      … every Process (all three are filled in by stages.js)
-reflection.html   … every Reflection + Evaluation
-stages.js         fetches the project pages listed in index.html and gathers one section from each
-banner.js         banner opens as big pixels and refines into the image (WebGL2)
-images/           research images; -thumb.jpg in the grid, -full.jpg enlarged
-404.html          not-found page
-.nojekyll         serve files as-is, no Jekyll build
+index.html               name, title, and the unit menu; unit 1 expands in place
+404.html                 not-found page; also forwards the old project-*.html links to unit-1/
+favicon.svg, apple-touch-icon.png
+.nojekyll                serve files as-is, no Jekyll build
+
+unit-1/                  every Unit 1 page, in the home menu's order:
+  drawing-week.html        week 1 — Drawing Week
+  research-week.html       week 2 — Research Week
+  visual-communication.html  week 3 — The Infraordinary
+  fashion-design.html      week 3 — Refashioned
+  fine-art-2d.html         week 4 — Space Oddity
+  fine-art-3d.html         week 4 — Cardboard Orchestra
+  screenprinting.html      week 5 — Screenprinting
+  3d-design.html           week 5 — Diorama
+  printmaking.html         week 6 — An Introduction
+  evaluation.html          Unit 1: Evaluation
+  research.html            every project's Research in one page (index → unit 1 → "by stage")
+  process.html             … every Process (all three are filled in by js/stages.js)
+  reflection.html          … every Reflection, plus the Evaluation
+
+css/style.css            tokens at the top, light + dark
+js/banner.js             banner opens as big pixels and refines into the image (WebGL2)
+js/lightbox.js           click a gallery thumbnail to enlarge it
+js/media.js              images load in reading order, behind tiny blurred previews
+js/sections.js           project pages: "expand all", and #research / #process / #reflection open that section
+js/stages.js             fetches the project pages listed in index.html and gathers one section from each
+js/timeline.js           Research Week timeline
+js/wall-drawings.js      Drawing Week research: LeWitt's Wall Drawings 26, 118 and 797 drawn live, their code shown beside them
+images/                  every image; -thumb in the grid, -full enlarged
+scripts/text-export.py   a page's text as an editable .txt (python3 scripts/text-export.py unit-1/<page>.html)
 ```
+
+Pages in `unit-1/` reach shared files one level up: `../css/style.css`,
+`../js/…`, `../images/…`, and `../` for the home page.
 
 Each project page ends with "← index" and a "next: … →" link to the page after
 it in the home menu's order; the last page (Print Making) has only "← index". When you add a
@@ -78,7 +88,7 @@ sips -s format jpeg -s formatOptions 80 -Z 800  ~/Downloads/IMG_XXXX.HEIC --out 
 sips -s format jpeg -s formatOptions 65 -Z 1800 ~/Downloads/IMG_XXXX.HEIC --out images/<slug>-full.jpg
 ```
 
-then copy one `<li>` block in the gallery, updating `data-full`, `data-caption`,
+then copy one `<li>` block in the gallery (paths on the page start `../images/`), updating `data-full`, `data-caption`,
 `src`, `alt`, and the `width`/`height` (read them with `sips -g pixelWidth -g
 pixelHeight images/<slug>-thumb.jpg`).
 
@@ -99,7 +109,7 @@ magick images/banner-<name>-<max>.jpg -resize 32x -strip -quality 60 webp:- | ba
 
 Paste the base64 into `style="--lqip: url(data:image/webp;base64,…)"` on the
 `<figure class="banner">`, copy the `<picture>` markup from any project page,
-and add `<script src="banner.js" defer></script>` before `</body>`.
+and add `<script src="../js/banner.js" defer></script>` before `</body>`.
 
 Unit 1 uses a native `<details>`, so the expansion works with no JavaScript.
 Units 2 and 3 are inert `<span>`s — to publish one, give it the same

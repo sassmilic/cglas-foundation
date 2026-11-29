@@ -985,7 +985,7 @@ body.is-locked { overflow: hidden; }
   padding: 0;
   border: 0;
   background: none;
-  cursor: url("images/cursor-crosshair.svg") 16 16, crosshair;
+  cursor: url("../images/cursor-crosshair.svg") 16 16, crosshair;
 }
 
 .int-shot:hover img,

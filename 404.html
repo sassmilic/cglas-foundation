@@ -9,7 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100;0,300;0,400;1,300&amp;family=Geist:ital,wght@0,400;0,500;1,400&amp;display=swap">
-<link rel="stylesheet" href="/cglas-foundation/style.css">
+<link rel="stylesheet" href="/cglas-foundation/css/style.css">
+<script>
+  /* the project pages moved into unit-1/ with new names: send old links on */
+  (function () {
+    var moved = {"project-one": "drawing-week", "project-two": "research-week", "project-three-a": "visual-communication", "project-four": "fashion-design", "project-five": "fine-art-2d", "project-four-b": "fine-art-3d", "project-eight": "screenprinting", "project-seven": "3d-design", "project-six": "printmaking", "evaluation": "evaluation", "research": "research", "process": "process", "reflection": "reflection"};
+    var m = location.pathname.match(/^\/cglas-foundation\/([a-z0-9-]+)\.html$/);
+    if (m && moved[m[1]]) location.replace("/cglas-foundation/unit-1/" + moved[m[1]] + ".html" + location.hash);
+  })();
+</script>
 </head>
 <body>
   <p class="name"><a href="/cglas-foundation/">Saša Milić</a></p>

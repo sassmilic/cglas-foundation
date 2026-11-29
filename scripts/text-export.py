@@ -7,7 +7,7 @@ written as light Markdown: *em*, **strong**, _cite_, [text](url), [^1] for
 footnote links, and a line break for <br>. Code blocks, alt text and the
 lightbox are skipped.
 
-Usage: python3 text-export.py project-one.html   (writes project-one.txt)
+Usage: python3 scripts/text-export.py unit-1/drawing-week.html   (writes unit-1/drawing-week.txt)
 """
 
 import re
@@ -149,7 +149,7 @@ class Exporter(HTMLParser):
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--force"]
-    src = Path(args[0] if args else "project-one.html")
+    src = Path(args[0] if args else "unit-1/drawing-week.html")
     p = Exporter()
     p.feed(src.read_text(encoding="utf-8"))
     p.flush()

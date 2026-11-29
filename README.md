@@ -60,9 +60,21 @@ unit-1/                  every Unit 1 page, in the home menu's order:
   process.html             … every Process (all three are filled in by js/stages.js)
   reflection.html          … every Reflection, plus the Evaluation
 
+unit-2/                  every Unit 2 page; sections are Research & Context, Process, Outcomes, Reflection & Evaluation
+  carrier-bag.html         weeks 1–2 — The Carrier Bag
+  tile-shader/             its outcome, the tile shader's build animation (Outcomes section), copied from
+                           ~/PROGRAMMING/tile-shader-procedural-generation: renderer.js, pattern.frag and
+                           base-triangle.svg as they are; animate.js changed to run in a box on the page
+                           (sized from the box, runs only while visible, starts when first seen);
+                           tile.css is the standalone page's look, scoped to .tile-app. The questions
+                           under it are static HTML made from that repo's questions.md.
+                           heartbeat.js: the small live tiles in Process (one shared mutation engine, a port
+                           of animate.js's endless phase): without / with the heartbeat, and in random colours.
+
 css/style.css            tokens at the top, light + dark
 js/banner.js             banner opens as big pixels and refines into the image (WebGL2)
 js/lightbox.js           click a gallery thumbnail to enlarge it
+js/footnote-pop.js       footnotes that open beside their number when clicked (a popover per note)
 js/media.js              images load in reading order, behind tiny blurred previews
 js/sections.js           project pages: "expand all", and #research / #process / #reflection open that section
 js/stages.js             fetches the project pages listed in index.html and gathers one section from each

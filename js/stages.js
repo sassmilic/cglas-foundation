@@ -51,9 +51,10 @@
 
   var home = new URL("../index.html", location.href);   // stage pages live in unit-1/
   page(home).then(function (index) {
+    var unit = new URL("./", location.href).href;          // only this page's own unit
     var urls = [].map.call(index.querySelectorAll(".projects--by-project a.project"), function (a) {
       return new URL(a.getAttribute("href"), home).href;
-    });
+    }).filter(function (url) { return url.indexOf(unit) === 0; });
     return Promise.all(urls.map(function (url) {
       return page(url).then(function (doc) { return block(url, doc); });
     }));

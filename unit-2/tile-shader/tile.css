@@ -1,0 +1,143 @@
+/* The tile shader's build animation, inside the portfolio (Carrier Bag → Outcomes).
+   It keeps the standalone site's look (sassmilic.github.io/tile-shader-procedural-generation):
+   white, grey code, pink for whatever is changing, Inconsolata. A thin frame in the
+   portfolio's ink, with the standalone site's address set into its top edge, marks it
+   as a website shown on the page. Everything here is scoped to .tile-app. */
+
+.tile-app {
+  --bg: #ffffff; --code: #a6a6a6; --label: #555555; --pink: #ff1493;
+  position: relative;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(36px, 5vw, 64px) clamp(16px, 3vw, 40px) clamp(24px, 3vw, 40px);
+  background: var(--bg);
+  color: var(--label);
+  border: 1.5px solid var(--ink);
+  font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: normal;
+}
+.tile-app.stacked { flex-direction: column; align-items: stretch; gap: 16px; }
+
+/* the address, set into the frame's top edge like a browser's address bar */
+.tile-app .tile-url {
+  position: absolute;
+  top: 0;
+  left: clamp(12px, 2vw, 24px);
+  transform: translateY(-50%);
+  padding: 0 0.6em;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: var(--xs);
+  font-weight: var(--weight-body);
+  line-height: 1.4;
+  color: var(--dim);
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: calc(100% - 2 * clamp(12px, 2vw, 24px));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tile-app .tile-url:hover, .tile-app .tile-url:focus-visible { color: var(--ink); }
+
+.tile-app #left { display: flex; flex-direction: column; gap: 10px; }
+.tile-app.stacked #left { align-items: center; }
+.tile-app #stage { background: var(--bg); outline: 1px solid #000; }   /* marks the image area */
+.tile-app #gl { display: block; }
+.tile-app #controls { display: flex; gap: 10px; }
+.tile-app #controls button {   /* white circles, thin black outline, black icons */
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid #000; padding: 0; cursor: pointer;
+  background: #fff; color: #000; display: grid; place-items: center; }
+.tile-app #controls button svg { width: 18px; height: 18px; fill: currentColor; }
+/* play / pause is one button: it shows what a click will do */
+.tile-app #play:not(.paused) svg path:first-child, .tile-app #play.paused svg path:last-child { display: none; }
+.tile-app #controls button:hover { background: #f2f2f2; }
+.tile-app #controls button:active { background: #000; color: #fff; }
+
+.tile-app #panel { position: relative; width: 560px; max-width: 100%; min-width: 0; flex: 0 1 560px;
+                   display: flex; flex-direction: column; }
+.tile-app.stacked #panel { width: auto; flex: none; }
+
+/* the byte counter: a Vim command line under the code, with a blinking block cursor */
+.tile-app #size { flex: none; margin-top: 10px; height: 40px; font: 20px/40px Inconsolata, ui-monospace, Menlo, monospace;
+                  color: var(--pink); white-space: nowrap; overflow: hidden; }
+.tile-app.stacked #size { font-size: 15px; height: 30px; line-height: 30px; margin-top: 6px; }
+.tile-app #size .blk { animation: tile-blink 1s steps(1) infinite; margin-left: 1px; }
+
+/* the code is exactly as tall as the square: --img is set by resize() in animate.js;
+   --code-size: 13px at most, smaller when the finished program wouldn't fit */
+.tile-app #code { flex: none; height: var(--img, 480px); margin: 0; overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--code-size, 13px); line-height: 1.55; color: var(--code);
+  /* a thin band down the right edge, like Vim's colorcolumn; the code wraps before it */
+  padding-right: 14px; box-sizing: border-box;
+  background: linear-gradient(to left, transparent 0, transparent 1px, #ececec 1px, #ececec 4px, transparent 4px); }
+.tile-app #code .ln { white-space: pre-wrap; word-break: break-word; }
+.tile-app #code .ln.in { padding-left: 6ch; text-indent: -2ch; }   /* body lines: 4ch indent, wraps hang 2ch further */
+.tile-app #code .ln.cur { background: #ffe8f3; }   /* vim-style cursor line */
+.tile-app #code .caret { animation: tile-blink 0.8s steps(1) infinite; }
+.tile-app #code .mp { background: var(--pink); color: #fff; }   /* Vim's matching bracket, as a ) is typed */
+/* a clock-driven line's current value, as a comment after it (not counted in the bytes) */
+.tile-app #code .vt { color: #c8c8c8; margin-left: 3ch; display: inline-block; white-space: nowrap; text-indent: 0; }
+.tile-app #code .tl { display: flex; color: #c8c8c8; }   /* Vim's ~ for the rows past the end of the file */
+.tile-app #code .tl .intro { flex: 1; text-align: center; padding-right: 1ch; color: var(--code); }
+.tile-app #code .tl .intro.t { color: var(--label); }   /* the welcome screen's title */
+@keyframes tile-blink { 50% { opacity: 0; } }
+
+.tile-app #error { display: none; position: absolute; left: 12px; right: 12px; bottom: 12px;
+  background: #fff0f3; color: #a3002c; border: 1px solid #f0a; padding: 10px 12px;
+  white-space: pre-wrap; max-height: 40%; overflow: auto; margin: 0; }
+
+/* ---- the questions, under the app: three columns, numbered 1–32 throughout ---- */
+.tile-intro .tile-diagram { margin: 1.5em 0; }
+.tile-intro .tile-diagram img { display: block; width: min(100%, 220px); height: auto; }
+
+.tile-questions {
+  columns: 3 16rem;
+  column-gap: calc(var(--gap) * 1.6);
+  font-size: var(--sm);
+}
+.tile-questions h3 {
+  break-after: avoid;
+  margin: 0 0 0.9em;
+  padding-top: 0.6rem;
+  border-top: var(--hairline);
+  font-family: var(--mono);
+  font-size: var(--xs);
+  font-weight: var(--weight-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.tile-questions h3:not(:first-child) { margin-top: 2em; }
+.tile-questions p { margin: 0 0 1em; break-inside: avoid; }
+.tile-questions ol { margin: 0 0 1em; padding-left: 2.2em; }
+.tile-questions li { margin-bottom: 0.8em; break-inside: avoid; }
+.tile-questions li::marker { font-family: var(--mono); font-size: 0.85em; color: var(--dim); }
+.tile-questions .more {   /* a question's explanation */
+  margin-top: 0.5em;
+  padding: 0.6em 0.8em;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--dim);
+}
+.tile-questions .formula { font-family: var(--mono); }
+.tile-questions .tile-keep { break-inside: avoid; }   /* a lead-in kept with what it introduces */
+
+/* footnote markers in the questions keep the standalone site's pink */
+.tile-intro sup a, .tile-questions sup a { color: #ff1493; padding-left: 1px; }
+
+/* ---- Process: live tiles from heartbeat.js (with and without the heartbeat; colour) ---- */
+.tile-still { display: block; width: 100%; aspect-ratio: 1; background: #fff; outline: 1px solid var(--ink); }
+
+/* ---- a title with a subtitle or note under it (Questions, Sketchbook) ---- */
+.tile-title .int-sub { margin-top: 0.6rem; }
+.tile-title .tile-subtitle { margin-top: 0.5rem; font-size: var(--t-body); line-height: var(--lh-text); color: var(--dim); }
+
+/* three tiles side by side (Process → Colour); one column on phones */
+.tile-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 760px) { .tile-row { grid-template-columns: minmax(0, 1fr); } }
+.tile-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile-label { margin: 0.5rem 0 0; font-family: var(--mono); font-size: var(--xs); color: var(--dim); }
+.int-prose .tile-whole { margin: 0 0 1.5em; }
+.tile-whole .tile-still { aspect-ratio: auto; }   /* heartbeat.js sets the window's proportions */

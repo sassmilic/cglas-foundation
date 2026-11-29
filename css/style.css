@@ -568,6 +568,43 @@ body.is-locked { overflow: hidden; }
   text-decoration: none;
 }
 
+/* a footnote that opens beside its number (js/footnote-pop.js): the note
+   is a popover, placed by the script; on a phone it sits along the bottom */
+.fn-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(28rem, calc(100vw - 24px));
+  max-height: min(60vh, 32rem);
+  overflow: auto;
+  padding: 0.9rem 1.1rem;
+  background: var(--paper);
+  color: var(--dim);
+  border: 1px solid var(--ink);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  font-family: var(--mono);
+  font-size: var(--xs);
+  font-weight: var(--weight-body);
+  line-height: var(--lh-meta);
+}
+.fn-pop:focus { outline: none; }
+.fn-pop-label { color: var(--ink); margin-right: 0.3em; }
+.fn-pop a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 760px) {
+  .fn-pop {
+    left: 0; right: 0; bottom: 0; top: auto;
+    width: auto;
+    max-height: 50vh;
+    padding: 1rem var(--pad) calc(1rem + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+  }
+}
+
 /* ---- large type ------------------------------------------------------- */
 /* subheads, quotations and large prose share one large setting. Reading
    text comes in two sizes, like quotes: .int-prose--large is the overview
@@ -1009,6 +1046,37 @@ body.is-locked { overflow: hidden; }
 }
 
 .int-tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* empty, numbered frames standing in for pages still to come
+   (Carrier Bag: twelve sketchbook pages) */
+.int-placeholders ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.int-placeholders li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  border: 1px dashed var(--faint);
+  font-family: var(--mono);
+  font-size: var(--xs);
+  color: var(--faint);
+}
+/* a dashed box standing in for text still to come */
+.int-placeholder {
+  padding: 1.2rem 1.4rem;
+  border: 1px dashed var(--faint);
+  font-family: var(--mono);
+  font-size: var(--xs);
+  color: var(--faint);
+}
+@media (max-width: 760px) {
+  .int-placeholders ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .int-tiles--8 { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.5rem; }
 
 @media (max-width: 760px) {

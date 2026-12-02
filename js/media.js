@@ -110,9 +110,21 @@
     });
   }, { threshold: 0.25 }) : null;
 
+  // ...but start fetching about a screen before one arrives, so it is
+  // ready to play by the time it is seen rather than popping in late
+  var near = seen ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var v = e.target;
+      near.unobserve(v);
+      v.preload = "auto";
+      if (v.readyState === 0 && v.paused) v.load();   // not every browser fetches on the attribute alone
+    });
+  }, { rootMargin: "100% 0px" }) : null;
+
   function watchVideos() {
     [].forEach.call(document.querySelectorAll("video[data-loop-on-view]"), function (v) {
-      if (seen) seen.observe(v);
+      if (seen) { seen.observe(v); near.observe(v); }
       else v.controls = true;
     });
   }

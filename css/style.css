@@ -972,6 +972,52 @@ body.is-locked { overflow: hidden; }
   .int-fig--grid > .int-shot { align-self: end; }
 }
 
+/* a table of techniques: the name in mono, what it does in reading text,
+   and a photograph with its credit. On a phone each row stacks. */
+.int-techniques table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.int-techniques th,
+.int-techniques td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1.1rem var(--gap) 1.6rem 0;
+  border-top: var(--hairline);
+}
+.int-techniques td:last-child { padding-right: 0; }
+.int-techniques thead th {
+  font-family: var(--mono);
+  font-size: var(--xs);
+  font-weight: var(--weight-body);
+  color: var(--dim);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.int-techniques tbody th {
+  width: 22%;
+  font-family: var(--mono);
+  font-size: var(--md);
+  font-weight: var(--weight-label);
+  line-height: var(--lh-meta);
+}
+.int-techniques-desc { width: 44%; }
+.int-techniques .int-fig img {
+  width: auto;
+  max-width: 100%;
+  max-height: 22rem;
+}
+.int-techniques figcaption { font-size: var(--xs); margin-top: 0.6rem; }
+
+@media (max-width: 760px) {
+  .int-techniques thead { display: none; }
+  .int-techniques tr { display: block; border-top: var(--hairline); padding: 1rem 0 1.6rem; }
+  .int-techniques th,
+  .int-techniques td { display: block; width: auto; padding: 0; border: 0; }
+  .int-techniques tbody th { margin-bottom: 0.5rem; }
+  .int-techniques td + td { margin-top: 1rem; }
+}
+
 /* an embedded film (Vimeo), full width of its columns at 16:9 */
 .int-fig iframe {
   display: block;
@@ -980,6 +1026,17 @@ body.is-locked { overflow: hidden; }
   height: auto;
   border: 0;
 }
+
+/* a grid of looping clips, one row per moment in a story and one column
+   per retelling of it, evenly spaced both ways. It stays three across on
+   phones, so the columns still line up (Contextual Analysis) */
+.int-spiral { display: grid; row-gap: var(--gap); }
+.int-spiral-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.int-spiral .int-fig { margin: 0; }
 
 /* a drawing made live by code, square */
 .int-fig canvas {

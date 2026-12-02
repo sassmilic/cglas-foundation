@@ -1,1 +1,4 @@
 .DS_Store
+
+# full source videos: kept locally, never committed
+source-video/

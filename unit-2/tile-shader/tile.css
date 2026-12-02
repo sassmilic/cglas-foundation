@@ -141,3 +141,10 @@
 .tile-label { margin: 0.5rem 0 0; font-family: var(--mono); font-size: var(--xs); color: var(--dim); }
 .int-prose .tile-whole { margin: 0 0 1.5em; }
 .tile-whole .tile-still { aspect-ratio: auto; }   /* heartbeat.js sets the window's proportions */
+
+/* ---- Reflection & Evaluation: draft notes, until they're written up ---- */
+.cb-notes .cb-notes-h { margin-top: 2em; font-family: var(--mono); font-size: var(--xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
+.cb-notes .cb-notes-h--sub { margin-top: 1.4em; text-transform: none; letter-spacing: normal; color: var(--ink); font-size: var(--sm); }
+.cb-notes .cb-notes-h:first-child { margin-top: 0; }
+.cb-notes ul { margin-top: 0.5em; }
+.int-prose.cb-notes li + li, .int-prose.cb-notes li > ul { margin-top: 0.4em; }

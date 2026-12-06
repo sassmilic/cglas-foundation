@@ -734,6 +734,10 @@ body.is-locked { overflow: hidden; }
   font-style: italic;
 }
 
+/* an essay with many quotations: a touch smaller than the subheads
+   (Contextual Analysis) */
+.int-essay .int-quote blockquote { font-size: calc(var(--t-l) * 0.87); }
+
 /* ---- lists ------------------------------------------------------------ */
 /* a numbered list set like source code (Drawing Week rules) */
 .int-code {

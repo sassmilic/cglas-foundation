@@ -1,0 +1,21 @@
+#!/bin/sh
+# Rebuild unit-2/contextual-analysis.html from unit-2/contextual-analysis.md
+# before every commit, so the page always matches the Markdown.
+# Turn on once per clone:  git config core.hooksPath .githooks
+
+MD=unit-2/contextual-analysis.md
+HTML=unit-2/contextual-analysis.html
+cd "$(git rev-parse --show-toplevel)" || exit 1
+[ -f "$MD" ] || exit 0
+
+if ! git diff --quiet -- "$MD" unit-2/contextual-analysis.layout.html; then
+  echo "pre-commit: $MD has changes that aren't staged."
+  echo "  Run: git add $MD   then commit again."
+  exit 1
+fi
+
+python3 scripts/build-essay.py || exit 1
+if ! git diff --quiet -- "$HTML"; then
+  git add "$HTML"
+  echo "pre-commit: updated $HTML to match $MD"
+fi

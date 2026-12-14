@@ -1160,6 +1160,12 @@ body.is-locked { overflow: hidden; }
 /* images side by side at the same height: each column's fr is that image's
    width at a shared height, set inline (Cardboard Orchestra exquisite corpse) */
 .int-row { display: grid; }
+/* --captioned: each image keeps its own caption, and on a phone they
+   stack (Useful Nonsense: three inventions) */
+.int-row--captioned figcaption { margin-top: 0.5rem; }
+@media (max-width: 760px) {
+  .int-row--captioned { grid-template-columns: 1fr !important; row-gap: 1.5rem; }
+}
 
 /* a row of small prints, all the same height, lined up on the right
    (Printmaking: every print in order at the end of the reflection) */

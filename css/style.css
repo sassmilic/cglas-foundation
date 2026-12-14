@@ -1127,11 +1127,11 @@ body.is-locked { overflow: hidden; }
   font-size: var(--xs);
   color: var(--faint);
 }
-/* a sketchbook's pages, small and in order, each opening full size
+/* a sketchbook's pages, three to a row and in order, each opening full size
    (Carrier Bag: eleven pages, all cropped to one size) */
 .int-pages ol {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
   margin: 1rem 0 0;
   padding: 0;
@@ -1149,7 +1149,6 @@ body.is-locked { overflow: hidden; }
 }
 @media (max-width: 760px) {
   .int-placeholders ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .int-pages ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .int-tiles--8 { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.5rem; }
 

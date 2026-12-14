@@ -1,0 +1,212 @@
+<!--
+  Layout for unit-2/contextual-analysis.html: everything on the page that is
+  not the essay's text. scripts/build-essay.py fills it in from
+  unit-2/contextual-analysis.md. Edit the text in the .md, not here.
+
+  <template id="page">   the page; the essay goes at <!-- essay -->
+  <template id="media-NAME">   a video or image, placed with {{NAME}} in the
+                         .md; <!-- caption --> is where its caption goes
+-->
+
+<template id="page">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contextual Analysis — Unit 2 — Saša Milić</title>
+<meta name="description" content="{description} — Foundation Diploma in Art + Design, Saša Milić.">
+<meta name="theme-color" content="#faf8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111010" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100;0,300;0,400;1,300&amp;family=Geist:ital,wght@0,400;0,500;1,400&amp;family=Inconsolata:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <p class="name reveal"><a href="../">Saša Milić</a></p>
+
+  <main class="doc reveal reveal--content">
+    <header class="doc-head">
+      <p class="eyebrow">Contextual Analysis</p>
+      <h1>Unit 2</h1>
+    </header>
+
+    <article class="int-grid int-essay" style="padding-inline: var(--pad)">
+      <!-- essay -->
+    </article>
+  </main>
+
+  <p class="reveal reveal--footer page-nav">
+    <a class="back" href="../">← index</a>
+  </p>
+
+  <!-- footnotes -->
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+       aria-label="Enlarged image" hidden>
+    <button type="button" class="lightbox-close">close</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../js/lightbox.js" defer></script>
+  <script src="../js/media.js" defer></script>
+  <script src="../js/footnote-pop.js" defer></script>
+</body>
+</html>
+</template>
+
+<template id="media-opening">
+      <figure class="int-fig" style="--col: 5 / 9; --col-m: 1 / -1; --w: 960px">
+        <video poster="../images/bachelorette-01-opening-poster.jpg"
+               width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+               aria-label="The opening of the video in flickering black and white: the picture fades up from darkness on a small wooden hut with a checked curtain, under trees in a forest clearing.">
+          <source src="../images/bachelorette-01-opening.webm" type="video/webm">
+          <source src="../images/bachelorette-01-opening.mp4" type="video/mp4">
+        </video>
+        <!-- caption -->
+      </figure>
+</template>
+
+<template id="media-train">
+      <figure class="int-fig" style="--col: 5 / 9; --col-m: 1 / -1; --w: 960px">
+        <video poster="../images/bachelorette-02-train-poster.jpg"
+               width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+               aria-label="Shots of Isobel in the forest cut with the open book as its pages fill with her story, ending on the words “I got on the train”.">
+          <source src="../images/bachelorette-02-train.webm" type="video/webm">
+          <source src="../images/bachelorette-02-train.mp4" type="video/mp4">
+        </video>
+        <!-- caption -->
+      </figure>
+</template>
+
+<template id="media-clark-publishing">
+      <figure class="int-fig" style="--col: 5 / 9; --col-m: 1 / -1; --w: 960px">
+        <video poster="../images/bachelorette-03-clark-publishing-poster.jpg"
+               width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+               aria-label="Isobel walks a city street reading the book, which says she took her story to Clark Publisher of Fine Books; she reaches the Clark Publishing building and waits in the office as the book's page ends “THE END”.">
+          <source src="../images/bachelorette-03-clark-publishing.webm" type="video/webm">
+          <source src="../images/bachelorette-03-clark-publishing.mp4" type="video/mp4">
+        </video>
+        <!-- caption -->
+      </figure>
+</template>
+
+<template id="media-the-play">
+      <figure class="int-fig" style="--col: 5 / 9; --col-m: 1 / -1; --w: 960px">
+        <video poster="../images/bachelorette-04-the-play-poster.jpg"
+               width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+               aria-label="In colour, a theatre audience applauds, and Isobel stands in a pink dress in a spotlight on a stage framed by red curtains, then kneels beside a portrait of a face.">
+          <source src="../images/bachelorette-04-the-play.webm" type="video/webm">
+          <source src="../images/bachelorette-04-the-play.mp4" type="video/mp4">
+        </video>
+        <!-- caption -->
+      </figure>
+</template>
+
+<template id="media-ouroboros">
+      <figure class="int-fig" style="--col: 3 / 6; --col-m: 1 / 10; --w: 613px">
+        <button type="button" class="int-shot"
+                data-full="../images/ouroboros-pelecanos-1478-full.jpg"
+                data-caption="{caption-text}">
+          <picture>
+            <source type="image/avif" srcset="../images/ouroboros-pelecanos-1478-full.avif">
+            <img src="../images/ouroboros-pelecanos-1478-full.jpg"
+                 data-ph="data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQABAAA4BaJbACdAELjqfXjf8MQAD+awt6mkCpXJggeVignByTUX9Dn+MfyJt/zuhLvuXTgDAmpd8/y7VeDUPi3lL1KgX9+fyqGDpbP6/6/T+DS6GmWIvBjzz7geEoGMUiAAAA"
+                 width="613" height="609" loading="lazy" decoding="async"
+                 alt="A manuscript drawing of a red and green scaly serpent curled into a circle, biting its own tail, with lines of handwritten Greek inside and around the ring.">
+          </picture>
+        </button>
+        <!-- caption -->
+      </figure>
+</template>
+
+<template id="media-spiral">
+      <!-- the spiral: one row per moment in the story, one column per level of reproduction -->
+      <div class="int-spiral">
+        <div class="int-spiral-row">
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-1-1-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="Reality, in black and white: Isobel digs a book out of the forest floor, finds her own face on its cover, and sits reading it.">
+              <source src="../images/bachelorette-spiral-1-1.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-1-1.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-1-2-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="The reproduction: an audience applauds, then on the big stage Isobel lifts a book with her face on it from a pool of light.">
+              <source src="../images/bachelorette-spiral-1-2.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-1-2.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-1-3-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="The same moment again on a smaller set: Isobel picks up a book marked My Story from among painted trees, and walks off holding it.">
+              <source src="../images/bachelorette-spiral-1-3.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-1-3.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+        <div class="int-spiral-row">
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-2-1-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="Reality, in black and white: Isobel reads on a train, then a real train passes and the book's page fills with the journey.">
+              <source src="../images/bachelorette-spiral-2-1.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-2-1.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-2-2-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="The reproduction: a prop train on the big stage, Isobel reading at its window, as a band of words, “got on the train and was on my way to the city”, turns past painted trees and cardboard skyscrapers.">
+              <source src="../images/bachelorette-spiral-2-2.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-2-2.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-2-3-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="The next level in: Isobel boards a small set train, and through its window painted skyscrapers rise against the sky.">
+              <source src="../images/bachelorette-spiral-2-3.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-2-3.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+        <div class="int-spiral-row">
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-3-1-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="Reality, in black and white: the book's page reads “I took my story to Clark Publisher of Fine Books”, then the publisher reads it at his desk, smiling.">
+              <source src="../images/bachelorette-spiral-3-1.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-3-1.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-3-2-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="The reproduction: on the big stage, Isobel climbs a staircase to a cut-away set of Clark Publishing and hands the publisher her book.">
+              <source src="../images/bachelorette-spiral-3-2.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-3-2.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure class="int-fig">
+            <video poster="../images/bachelorette-spiral-3-3-poster.jpg"
+                   width="800" height="600" muted loop playsinline preload="none" data-loop-on-view
+                   aria-label="The next level in: Isobel opens a door under a sign reading “Publishing” on the small set, then the publisher, now with a moustache, reads the book.">
+              <source src="../images/bachelorette-spiral-3-3.webm" type="video/webm">
+              <source src="../images/bachelorette-spiral-3-3.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </div>
+</template>

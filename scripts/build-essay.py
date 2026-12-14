@@ -37,7 +37,7 @@ QUOTE = ('      <figure class="int-quote" style="--col: 7 / 13; --col-m: 1 / -1"
          '        <blockquote>\n          <p>{quote}</p>\n        </blockquote>\n'
          '{credit}      </figure>\n')
 FN_REF = ('<sup><a class="fn-ref" data-fn-hover style="color: var(--accent)" href="#{id}" '
-          'aria-expanded="false" aria-label="Note {n}: {label}">{n}</a></sup>')
+          'aria-expanded="false" aria-label="Note {n}{label}">{n}</a></sup>')
 FN_POP = ('  <div popover id="{id}" class="fn-pop" role="note" tabindex="-1">'
           '<span class="fn-pop-label" style="color: var(--accent)">{n}.</span> {text}</div>\n')
 
@@ -78,8 +78,13 @@ class Inline:
             return "\x01%d\x02" % (len(keep) - 1)
 
         def link(m):
-            label, url = m.group(1), m.group(2)
+            label, url = m.group(1), unescape_md(m.group(2))
+            if URL.fullmatch(unescape_md(label)):      # [https://…](https://…)
+                return hold('<a href="%s">%s</a>' % (html.escape(url), html.escape(unescape_md(label), quote=False)))
             return hold('<a href="%s">' % html.escape(url)) + label + hold("</a>")
+
+        def escaped(m):        # \[ \. \_ …: the character itself, not a mark
+            return hold(html.escape(m.group(1), quote=False))
 
         def bare(m):
             url, tail = split_url(m.group(0))
@@ -88,11 +93,12 @@ class Inline:
         def note(m):
             label = m.group(1)
             n = self.notes.setdefault(label, len(self.notes) + 1)
-            return hold(FN_REF.format(id=NOTE_ID + label, n=n,
-                                      label=html.escape(label.replace("-", " ").title())))
+            name = "" if label.isdigit() else ": " + label.replace("-", " ").title()
+            return hold(FN_REF.format(id=NOTE_ID + label, n=n, label=html.escape(name)))
 
+        text = re.sub(r"(?<!\\)\[((?:\\.|[^\]\\])+)\]\((https?(?:\\.|[^)\s\\])+)\)", link, text)
+        text = re.sub(r"\\([!-/:-@\[-`{-~])", escaped, text)
         text = re.sub(r"\[\^([\w-]+)\]", note, text)
-        text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", link, text)
         text = URL.sub(bare, text)
         text = html.escape(text, quote=False)
         text = re.sub(r"\*\*(?!\s)(.+?)(?<!\s)\*\*", r"<strong>\1</strong>", text)
@@ -101,6 +107,11 @@ class Inline:
         # a capital, a hyphen and a word ("A-list") never break across lines
         text = re.sub(r"(?<![\w-])([A-Z]-\w+)", r'<span style="white-space: nowrap">\1</span>', text)
         return re.sub(r"\x01(\d+)\x02", lambda m: keep[int(m.group(1))], text)
+
+
+def unescape_md(s):
+    """Markdown backslash escapes, as some editors write them: \\. -> ."""
+    return re.sub(r"\\([!-/:-@\[-`{-~])", r"\1", s)
 
 
 def plain(s):
@@ -217,6 +228,9 @@ def build():
         elif kind == "quote":
             lines = [l for l in data if l] or [""]
             credit = ""
+            m = re.match(r"(.*[”\"])\s+[—–]\s+(\S.*)$", lines[-1])
+            if m and not (len(lines) > 1 and re.match(r"[—–-]{1,2}\s", lines[-1])):
+                lines[-1:] = [m.group(1), "— " + m.group(2)]
             if len(lines) > 1 and re.match(r"[—–-]{1,2}\s", lines[-1]):
                 credit = "        <figcaption>%s</figcaption>\n" % inline(re.sub(r"^[—–-]{1,2}\s+", "", lines.pop()))
             out.append(QUOTE.format(quote="<br>".join(inline(l) for l in lines), credit=credit))

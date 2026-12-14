@@ -1127,6 +1127,18 @@ body.is-locked { overflow: hidden; }
   font-size: var(--xs);
   color: var(--faint);
 }
+/* a sketchbook's pages, three to a row and in order, each opening full size
+   (Carrier Bag: eleven pages, all cropped to one size) */
+.int-pages ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.int-pages .int-shot { display: block; width: 100%; }
+.int-pages img { display: block; width: 100%; height: auto; }
 /* a dashed box standing in for text still to come */
 .int-placeholder {
   padding: 1.2rem 1.4rem;
